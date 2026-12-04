@@ -22,6 +22,7 @@ Api ──► Application ──► Domain
 | Api            | 엔드포인트, ProblemDetails, 현재 사용자, DI 조립          | 엔드포인트는 `ISender.Send` 만 호출. Infrastructure 타입은 DI 조립과 `MapIdentityApi` 에서만 |
 
 - .NET 11 / C# 15 최신 문법을 사용한다.
+- DTO 이름·위치는 `dto.md` 를 따른다.
 - Repository·Unit of Work 없음. 핸들러가 `IApplicationDbContext` 를 직접 쓰고 `SaveChangesAsync` 를 한 번 호출한다.
 - 유스케이스 하나 = Command/Query + Handler 하나.
 - 포트(`Application/Common/Interfaces`) 구현: `IApplicationDbContext` → `Infrastructure/Data`, `IListQueryService` → `Infrastructure/Gridify`, `IIdentityService` → `Infrastructure/Identity`, `IUser` → `Api/Common`.
@@ -38,7 +39,8 @@ PersonManager.Application/
   Common/Exceptions/   ValidationException, ConflictException, ForbiddenAccessException
   Common/Interfaces/   포트
   Common/Dtos/         ListQuery, PagedResult<T>, Result
-  {기능}/Commands|Queries/{UseCase}/   {UseCase}.cs (요청 + 핸들러), Validator, Dto
+  {기능}/Dtos/                         참조 DTO (여러 Command 가 공유)
+  {기능}/Commands|Queries/{UseCase}/   {UseCase}.cs (요청 + 핸들러), Validator, Dtos/
 PersonManager.Infrastructure/
   Data/  Gridify/  Identity/
 PersonManager.Api/

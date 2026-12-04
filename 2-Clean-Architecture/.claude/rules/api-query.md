@@ -160,7 +160,7 @@ DELETE /api/countries?filter=name^T
 가입·로그인·토큰 갱신은 익명이고, 그 외 `/api/users`, `/api/countries` 는 로그인이 필요하다 (`Authorization: Bearer <accessToken>`, 없으면 401).
 
 ```
-POST /api/users/register   body: RegisterUserCommand (한 건)              → UserDto
+POST /api/users/register   body: RegisterUserCommand (한 건)              → UserResponseDto
 POST /api/users/login      {"email": "test1@mail.com", "password": "1q2w3e4r"}  → {tokenType, accessToken, expiresIn, refreshToken}
 POST /api/users/refresh    {"refreshToken": "..."}                        → 새 토큰 (만료·비밀번호/email 변경 시 401)
 GET  /api/users/manage/info                                               → {email, isEmailConfirmed}
