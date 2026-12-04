@@ -71,7 +71,9 @@ public static class DependencyInjection
 				})
 				.AddRoles<ApplicationRole>()
 				.AddEntityFrameworkStores<ApplicationDbContext>()
-				.AddApiEndpoints(); // MapIdentityApi 가 쓰는 SignInManager·토큰 제공자·이메일 발송기(NoOp)
+				// MapIdentityApi 가 쓰는 SignInManager·토큰 제공자·이메일 발송기(NoOp)
+				// 토큰 제공자(Default·Email·Phone·Authenticator)도 여기서 등록
+				.AddApiEndpoints();
 
 			builder.Services.AddTransient<IIdentityService, IdentityService>();
 		}
