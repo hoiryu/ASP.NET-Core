@@ -1,5 +1,5 @@
 using PersonManager.Application.Countries.Commands.UpdateCountries;
-using PersonManager.Application.Countries.Queries.GetCountries;
+using PersonManager.Application.Countries.Queries.GetCountries.Dtos;
 using PersonManager.Domain.Entities;
 
 namespace PersonManager.Application.Countries;
@@ -11,7 +11,7 @@ internal static class CountryMappings
 {
 	extension(Country country)
 	{
-		public CountryDto ToDto() => new() { Id = country.Id, Name = country.Name };
+		public CountryResponseDto ToDto() => new() { Id = country.Id, Name = country.Name };
 	}
 
 	extension(UpdateCountriesCommand command)

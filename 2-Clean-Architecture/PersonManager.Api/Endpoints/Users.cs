@@ -5,6 +5,7 @@ using PersonManager.Application.Users.Commands.DeleteUsers;
 using PersonManager.Application.Users.Commands.RegisterUser;
 using PersonManager.Application.Users.Commands.UpdateUsers;
 using PersonManager.Application.Users.Queries.GetUsers;
+using PersonManager.Application.Users.Queries.GetUsers.Dtos;
 using PersonManager.Infrastructure.Identity;
 
 namespace PersonManager.Api.Endpoints;
@@ -27,11 +28,13 @@ public class Users : IEndpointGroup
 		groupBuilder.MapDelete(DeleteUsers).RequireAuthorization();
 	}
 
-	public static async Task<UserDto> RegisterUser(ISender sender, RegisterUserCommand command) =>
+	public static async Task<UserResponseDto> RegisterUser(ISender sender, RegisterUserCommand command) =>
 		await sender.Send(command);
 
-	public static async Task<PagedResult<UserDto>> GetUsers(ISender sender, [AsParameters] ListQueryParameters query) =>
-		await sender.Send(new GetUsersQuery(query.ToListQuery()));
+	public static async Task<PagedResult<UserResponseDto>> GetUsers(
+		ISender sender,
+		[AsParameters] ListQueryParameters query
+	) => await sender.Send(new GetUsersQuery(query.ToListQuery()));
 
 	/// <summary>
 	/// filter 에 맞는 사용자 일괄 수정 (orderBy·page·pageSize 는 무시)

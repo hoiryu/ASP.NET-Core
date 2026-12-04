@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 using PersonManager.Application.Common.Interfaces;
-using PersonManager.Application.Countries;
+using PersonManager.Application.Countries.Dtos;
 using PersonManager.Domain.Entities;
 using PersonManager.Domain.Enums;
 
@@ -18,7 +18,7 @@ public record UpdateUsersCommand : IRequest<int>
 	public string? Email { get; init; }
 	public DateTime? DateOfBirth { get; init; }
 	public Gender? Gender { get; init; }
-	public CountryReference? Country { get; init; }
+	public CountryReferenceDto? Country { get; init; }
 	public string? Address { get; init; }
 	public bool? ReceiveNewsLetters { get; init; }
 }

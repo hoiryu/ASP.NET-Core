@@ -1,6 +1,6 @@
 using PersonManager.Application.Countries;
 using PersonManager.Application.Users.Commands.UpdateUsers;
-using PersonManager.Application.Users.Queries.GetUsers;
+using PersonManager.Application.Users.Queries.GetUsers.Dtos;
 using PersonManager.Domain.Entities;
 
 namespace PersonManager.Application.Users;
@@ -13,7 +13,7 @@ internal static class UserMappings
 	extension(User user)
 	{
 		/// <param name="now">나이 계산 기준 시각</param>
-		public UserDto ToDto(DateTime now) =>
+		public UserResponseDto ToDto(DateTime now) =>
 			new()
 			{
 				Id = user.Id,

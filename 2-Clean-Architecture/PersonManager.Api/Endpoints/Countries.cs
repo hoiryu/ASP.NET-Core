@@ -2,9 +2,11 @@ using Mediator;
 using PersonManager.Api.Common;
 using PersonManager.Application.Common.Dtos;
 using PersonManager.Application.Countries.Commands.CreateCountries;
+using PersonManager.Application.Countries.Commands.CreateCountries.Dtos;
 using PersonManager.Application.Countries.Commands.DeleteCountries;
 using PersonManager.Application.Countries.Commands.UpdateCountries;
 using PersonManager.Application.Countries.Queries.GetCountries;
+using PersonManager.Application.Countries.Queries.GetCountries.Dtos;
 
 namespace PersonManager.Api.Endpoints;
 
@@ -26,10 +28,12 @@ public class Countries : IEndpointGroup
 	/// <summary>
 	/// 국가 일괄 생성 (body 는 배열, 한 건도 배열로 전달)
 	/// </summary>
-	public static async Task<List<CountryDto>> CreateCountries(ISender sender, List<CreateCountryItem?>? countries) =>
-		await sender.Send(new CreateCountriesCommand(countries));
+	public static async Task<List<CountryResponseDto>> CreateCountries(
+		ISender sender,
+		List<CountryRequestDto?>? countries
+	) => await sender.Send(new CreateCountriesCommand(countries));
 
-	public static async Task<PagedResult<CountryDto>> GetCountries(
+	public static async Task<PagedResult<CountryResponseDto>> GetCountries(
 		ISender sender,
 		[AsParameters] ListQueryParameters query
 	) => await sender.Send(new GetCountriesQuery(query.ToListQuery()));

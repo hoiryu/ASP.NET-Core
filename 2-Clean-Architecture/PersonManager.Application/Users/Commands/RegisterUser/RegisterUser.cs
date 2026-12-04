@@ -1,7 +1,7 @@
 using PersonManager.Application.Common.Dtos;
 using PersonManager.Application.Common.Interfaces;
-using PersonManager.Application.Countries;
-using PersonManager.Application.Users.Queries.GetUsers;
+using PersonManager.Application.Countries.Dtos;
+using PersonManager.Application.Users.Queries.GetUsers.Dtos;
 using PersonManager.Domain.Entities;
 using PersonManager.Domain.Enums;
 using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
@@ -11,7 +11,7 @@ namespace PersonManager.Application.Users.Commands.RegisterUser;
 /// <summary>
 /// 가입: User 와 로그인 계정(계정명 = email)을 함께 만든다 (User 생성은 가입으로만 한다)
 /// </summary>
-public record RegisterUserCommand : IRequest<UserDto>
+public record RegisterUserCommand : IRequest<UserResponseDto>
 {
 	public string? Password { get; init; }
 	public string? Name { get; init; }
@@ -19,7 +19,7 @@ public record RegisterUserCommand : IRequest<UserDto>
 	public string? PhoneNumber { get; init; }
 	public DateTime? DateOfBirth { get; init; }
 	public Gender? Gender { get; init; }
-	public CountryReference? Country { get; init; }
+	public CountryReferenceDto? Country { get; init; }
 	public string? Address { get; init; }
 	public bool ReceiveNewsLetters { get; init; }
 }
@@ -28,9 +28,9 @@ public class RegisterUserCommandHandler(
 	IApplicationDbContext _context,
 	IIdentityService _identityService,
 	TimeProvider _timeProvider
-) : IRequestHandler<RegisterUserCommand, UserDto>
+) : IRequestHandler<RegisterUserCommand, UserResponseDto>
 {
-	public async ValueTask<UserDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
+	public async ValueTask<UserResponseDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
 	{
 		User user = User.Create(
 			request.Name,
