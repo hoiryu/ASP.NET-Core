@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using PersonManager.Application.Common.Exceptions;
-using PersonManager.Domain.Exceptions;
+using PersonManager.Domain.Common.Exceptions;
 using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
 
 namespace PersonManager.Application.Common.Behaviours;

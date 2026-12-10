@@ -1,8 +1,9 @@
 using System.Text.Json.Serialization;
 using Mediator;
+using Microsoft.OpenApi;
 using PersonManager.Api.Common;
+using PersonManager.Application.Common;
 using PersonManager.Application.Common.Behaviours;
-using PersonManager.Application.Common.Interfaces;
 using PersonManager.Application.Users.Commands.RegisterUser;
 
 namespace Microsoft.Extensions.DependencyInjection;
@@ -50,6 +51,30 @@ public static class DependencyInjection
 
 			// 생성되는 URL 을 소문자로
 			builder.Services.AddRouting(options => options.LowercaseUrls = true);
+
+			// OpenAPI 문서 생성 + Bearer 인증 스킴 (Swagger UI 의 Authorize 버튼)
+			builder.Services.AddOpenApi(options =>
+				options.AddDocumentTransformer(
+					(document, _, _) =>
+					{
+						document.Components ??= new OpenApiComponents();
+						document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+						// Identity 토큰은 JWT 가 아니므로 BearerFormat 은 생략
+						document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+						{
+							Type = SecuritySchemeType.Http,
+							Scheme = "bearer",
+							Description = "POST /api/users/login 의 accessToken",
+						};
+						// 모든 요청에 토큰 첨부 (익명 엔드포인트는 무시)
+						document.Security =
+						[
+							new OpenApiSecurityRequirement { [new OpenApiSecuritySchemeReference("Bearer", document)] = [] },
+						];
+						return Task.CompletedTask;
+					}
+				)
+			);
 		}
 	}
 }

@@ -1,6 +1,5 @@
 using System.Reflection;
 using PersonManager.Application.Common.Exceptions;
-using PersonManager.Application.Common.Interfaces;
 
 namespace PersonManager.Application.Common.Behaviours;
 

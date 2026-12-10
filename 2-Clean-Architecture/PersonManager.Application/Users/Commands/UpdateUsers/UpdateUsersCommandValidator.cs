@@ -1,11 +1,11 @@
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common.Repositories;
 using PersonManager.Application.Countries;
 
 namespace PersonManager.Application.Users.Commands.UpdateUsers;
 
 public class UpdateUsersCommandValidator : AbstractValidator<UpdateUsersCommand>
 {
-	public UpdateUsersCommandValidator(IApplicationDbContext context)
+	public UpdateUsersCommandValidator(ICountryRepository countries)
 	{
 		// 빈 filter 는 전체 행이 대상이 되므로 거부
 		RuleFor(c => c.Filter).NotEmpty().WithMessage("Filter is required");
@@ -22,6 +22,6 @@ public class UpdateUsersCommandValidator : AbstractValidator<UpdateUsersCommand>
 
 		RuleFor(c => c.Gender).IsInEnum().WithMessage("[Users] Gender value is invalid");
 
-		RuleFor(c => c.Country).MustExist(context);
+		RuleFor(c => c.Country).MustExist(countries);
 	}
 }

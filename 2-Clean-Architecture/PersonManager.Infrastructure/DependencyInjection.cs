@@ -6,9 +6,11 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common;
+using PersonManager.Application.Common.Repositories;
 using PersonManager.Domain.Entities;
-using PersonManager.Infrastructure.Data;
+using PersonManager.Infrastructure.Persistence;
+using PersonManager.Infrastructure.Persistence.Repositories;
 using PersonManager.Infrastructure.Gridify;
 using PersonManager.Infrastructure.Identity;
 
@@ -19,7 +21,7 @@ public static class DependencyInjection
 	extension(IHostApplicationBuilder builder)
 	{
 		/// <summary>
-		/// DbContext(IApplicationDbContext), 현재 시각(TimeProvider), 목록 조회(Gridify), Identity(MapIdentityApi 용)·Bearer 인증·인가 등록
+		/// DbContext(IUnitOfWork)·Repository, 현재 시각(TimeProvider), 목록 조회(Gridify), Identity(MapIdentityApi 용)·Bearer 인증·인가 등록
 		/// </summary>
 		public void AddInfrastructureServices()
 		{
@@ -38,10 +40,10 @@ public static class DependencyInjection
 					)
 			);
 
-			// 핸들러가 쓰는 DbContext (요청마다 같은 인스턴스 → Identity 저장과 트랜잭션을 공유)
-			builder.Services.AddScoped<IApplicationDbContext>(provider =>
-				provider.GetRequiredService<ApplicationDbContext>()
-			);
+			// 저장(IUnitOfWork)과 Repository 는 요청마다 같은 DbContext 인스턴스 → Identity 저장과 트랜잭션을 공유
+			builder.Services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<ApplicationDbContext>());
+			builder.Services.AddScoped<IUserRepository, UserRepository>();
+			builder.Services.AddScoped<ICountryRepository, CountryRepository>();
 
 			// 현재 시각 (테스트에서는 FakeTimeProvider 로 교체)
 			builder.Services.AddSingleton(TimeProvider.System);

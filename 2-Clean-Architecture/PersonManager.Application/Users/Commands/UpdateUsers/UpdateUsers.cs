@@ -1,8 +1,9 @@
 using System.Text.Json.Serialization;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common;
+using PersonManager.Application.Common.Repositories;
 using PersonManager.Application.Countries.Dtos;
+using PersonManager.Domain.Common.Enums;
 using PersonManager.Domain.Entities;
-using PersonManager.Domain.Enums;
 
 namespace PersonManager.Application.Users.Commands.UpdateUsers;
 
@@ -24,15 +25,15 @@ public record UpdateUsersCommand : IRequest<int>
 }
 
 public class UpdateUsersCommandHandler(
-	IApplicationDbContext _context,
-	IListQueryService _listQuery,
+	IUserRepository _users,
+	IUnitOfWork _unitOfWork,
 	IIdentityService _identityService
 ) : IRequestHandler<UpdateUsersCommand, int>
 {
 	public async ValueTask<int> Handle(UpdateUsersCommand request, CancellationToken cancellationToken)
 	{
 		// 대상을 읽어 Entity 메서드로 변경 → SaveChanges 한 번 (트랜잭션 하나라서 하나라도 실패하면 전체 롤백)
-		List<User> users = await _listQuery.ApplyFilter(_context.Users, request.Filter!).ToListAsync(cancellationToken);
+		List<User> users = await _users.GetByFilterAsync(request.Filter!, cancellationToken);
 
 		foreach (User user in users)
 		{
@@ -44,7 +45,7 @@ public class UpdateUsersCommandHandler(
 		}
 
 		// email 을 여러 행에 같은 값으로 바꾸거나 이미 있는 값이면 유니크 인덱스 위반 (ConflictException → 409)
-		await _context.SaveChangesAsync(cancellationToken);
+		await _unitOfWork.SaveChangesAsync(cancellationToken);
 
 		return users.Count;
 	}

@@ -1,4 +1,4 @@
-namespace PersonManager.Application.Common.Interfaces;
+namespace PersonManager.Application.Common;
 
 /// <summary>
 /// 현재 요청의 로그인 사용자 (Api 가 인증 정보로 구현)

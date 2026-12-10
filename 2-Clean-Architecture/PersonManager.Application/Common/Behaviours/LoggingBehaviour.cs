@@ -1,6 +1,5 @@
 using System.Collections;
 using Microsoft.Extensions.Logging;
-using PersonManager.Application.Common.Interfaces;
 
 namespace PersonManager.Application.Common.Behaviours;
 

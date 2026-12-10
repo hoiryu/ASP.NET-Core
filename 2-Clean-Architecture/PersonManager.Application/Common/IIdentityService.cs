@@ -1,6 +1,4 @@
-using PersonManager.Application.Common.Dtos;
-
-namespace PersonManager.Application.Common.Interfaces;
+namespace PersonManager.Application.Common;
 
 /// <summary>
 /// ASP.NET Core Identity 계정 작업 (Infrastructure 가 구현). 로그인·토큰 갱신은 MapIdentityApi 가 맡는다

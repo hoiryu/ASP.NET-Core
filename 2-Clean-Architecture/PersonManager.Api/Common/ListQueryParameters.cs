@@ -14,11 +14,11 @@ public sealed class ListQueryParameters
 	public int? PageSize { get; init; }
 
 	/// <summary>
-	/// 값이 없는 page, pageSize 는 ListQuery 기본값(1, 20)을 유지
+	/// 값이 없는 page, pageSize 는 ListRequestDto 기본값(1, 20)을 유지
 	/// </summary>
-	public ListQuery ToListQuery()
+	public ListRequestDto ToListRequestDto()
 	{
-		var query = new ListQuery(Filter, OrderBy);
+		var query = new ListRequestDto(Filter, OrderBy);
 
 		if (Page is int page)
 			query = query with { Page = page };

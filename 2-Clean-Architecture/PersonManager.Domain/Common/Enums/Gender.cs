@@ -1,4 +1,4 @@
-namespace PersonManager.Domain.Enums;
+namespace PersonManager.Domain.Common.Enums;
 
 public enum Gender
 {

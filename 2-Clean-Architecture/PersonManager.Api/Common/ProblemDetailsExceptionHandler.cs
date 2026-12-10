@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PersonManager.Application.Common.Exceptions;
-using PersonManager.Domain.Exceptions;
+using PersonManager.Domain.Common.Exceptions;
 
 namespace PersonManager.Api.Common;
 

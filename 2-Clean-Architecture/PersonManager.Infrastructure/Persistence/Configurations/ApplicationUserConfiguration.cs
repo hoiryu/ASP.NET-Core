@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PersonManager.Domain.Entities;
 using PersonManager.Infrastructure.Identity;
 
-namespace PersonManager.Infrastructure.Data.Configurations;
+namespace PersonManager.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 /// Identity 계정 테이블(asp_net_users). Domain User(users) 와 같은 Id 를 PK·FK 로 쓰는 1:1

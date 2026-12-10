@@ -33,10 +33,10 @@ public class Countries : IEndpointGroup
 		List<CountryRequestDto?>? countries
 	) => await sender.Send(new CreateCountriesCommand(countries));
 
-	public static async Task<PagedResult<CountryResponseDto>> GetCountries(
+	public static async Task<PagedResponseDto<CountryResponseDto>> GetCountries(
 		ISender sender,
 		[AsParameters] ListQueryParameters query
-	) => await sender.Send(new GetCountriesQuery(query.ToListQuery()));
+	) => await sender.Send(new GetCountriesQuery(query.ToListRequestDto()));
 
 	/// <summary>
 	/// filter 에 맞는 국가 일괄 수정 (orderBy·page·pageSize 는 무시)

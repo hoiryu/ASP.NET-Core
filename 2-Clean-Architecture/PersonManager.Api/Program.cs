@@ -62,6 +62,13 @@ try
 	// IEndpointGroup 구현(Endpoints/)을 모두 등록
 	app.MapEndpoints(typeof(Program).Assembly);
 
+	// API 문서는 개발 환경에서만 노출
+	if (app.Environment.IsDevelopment())
+	{
+		app.MapOpenApi(); // /openapi/v1.json
+		app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "v1")); // /swagger
+	}
+
 	// 프레임워크 시작 로그(Microsoft.Hosting.Lifetime)는 appsettings 에서 숨기고, 주소·환경만 한 줄로 직접 출력
 	app.Lifetime.ApplicationStarted.Register(() =>
 	{

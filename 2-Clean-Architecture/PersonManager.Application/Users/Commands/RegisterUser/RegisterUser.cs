@@ -1,9 +1,9 @@
-using PersonManager.Application.Common.Dtos;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common;
+using PersonManager.Application.Common.Repositories;
 using PersonManager.Application.Countries.Dtos;
 using PersonManager.Application.Users.Queries.GetUsers.Dtos;
+using PersonManager.Domain.Common.Enums;
 using PersonManager.Domain.Entities;
-using PersonManager.Domain.Enums;
 using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
 
 namespace PersonManager.Application.Users.Commands.RegisterUser;
@@ -25,7 +25,8 @@ public record RegisterUserCommand : IRequest<UserResponseDto>
 }
 
 public class RegisterUserCommandHandler(
-	IApplicationDbContext _context,
+	IUserRepository _users,
+	ICountryRepository _countries,
 	IIdentityService _identityService,
 	TimeProvider _timeProvider
 ) : IRequestHandler<RegisterUserCommand, UserResponseDto>
@@ -41,7 +42,7 @@ public class RegisterUserCommandHandler(
 			request.Address,
 			request.ReceiveNewsLetters
 		);
-		_context.Users.Add(user); // 추가 시 Id 가 정해짐
+		_users.Add(user); // 추가 시 Id 가 정해짐
 
 		// 계정 생성이 같은 DbContext 로 SaveChanges 하므로 User 와 계정이 트랜잭션 하나로 저장된다 (실패하면 둘 다 저장 안 됨)
 		Result result = await _identityService.CreateUserAsync(
@@ -53,10 +54,11 @@ public class RegisterUserCommandHandler(
 		if (result is Failed failed)
 			throw new ValidationException("Account", failed.Errors);
 
-		// 응답에 Country 를 담기 위해 로드 (EF Core 가 내비게이션에 자동 연결)
+		// 응답에 Country 를 담기 위해 조회 (추적 중인 user.Country 에 자동 연결)
 		if (user.CountryId is Guid countryId)
-			await _context.Countries.Where(c => c.Id == countryId).LoadAsync(cancellationToken);
+			await _countries.GetByIdAsync(countryId, cancellationToken);
 
-		return user.ToDto(_timeProvider.LocalNow());
+		// 가입 직후 계정은 역할이 없다
+		return user.ToDto(_timeProvider.LocalNow(), roles: []);
 	}
 }

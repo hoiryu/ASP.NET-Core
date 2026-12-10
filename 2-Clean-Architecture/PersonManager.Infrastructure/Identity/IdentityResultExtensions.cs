@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Identity;
-using PersonManager.Application.Common.Dtos;
+using PersonManager.Application.Common;
 
 namespace PersonManager.Infrastructure.Identity;
 

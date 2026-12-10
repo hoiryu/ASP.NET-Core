@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common.Repositories;
 using PersonManager.Application.Countries;
 
 namespace PersonManager.Application.Users.Commands.RegisterUser;
@@ -11,7 +11,7 @@ public class RegisterUserCommandValidator : AbstractValidator<RegisterUserComman
 {
 	private static readonly PhoneAttribute PhoneAttribute = new();
 
-	public RegisterUserCommandValidator(IApplicationDbContext context)
+	public RegisterUserCommandValidator(ICountryRepository countries)
 	{
 		RuleFor(c => c.Password).NotEmpty().WithMessage("[Users] Password can't be blank");
 
@@ -31,6 +31,6 @@ public class RegisterUserCommandValidator : AbstractValidator<RegisterUserComman
 
 		RuleFor(c => c.Gender).IsInEnum().WithMessage("[Users] Gender value is invalid");
 
-		RuleFor(c => c.Country).MustExist(context);
+		RuleFor(c => c.Country).MustExist(countries);
 	}
 }

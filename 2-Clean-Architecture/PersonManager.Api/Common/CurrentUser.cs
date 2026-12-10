@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common;
 
 namespace PersonManager.Api.Common;
 

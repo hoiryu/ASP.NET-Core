@@ -13,7 +13,8 @@ internal static class UserMappings
 	extension(User user)
 	{
 		/// <param name="now">나이 계산 기준 시각</param>
-		public UserResponseDto ToDto(DateTime now) =>
+		/// <param name="roles">로그인 계정의 역할</param>
+		public UserResponseDto ToDto(DateTime now, IReadOnlyList<string> roles) =>
 			new()
 			{
 				Id = user.Id,
@@ -25,6 +26,7 @@ internal static class UserMappings
 				Address = user.Address,
 				ReceiveNewsLetters = user.ReceiveNewsLetters,
 				Age = user.GetAge(now),
+				Roles = roles,
 			};
 	}
 

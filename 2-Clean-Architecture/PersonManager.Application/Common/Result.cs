@@ -1,9 +1,9 @@
-namespace PersonManager.Application.Common.Dtos;
+namespace PersonManager.Application.Common;
 
 /// <summary>
 /// Identity 작업 결과 (템플릿의 Result 를 C# 15 union 으로). switch 로 두 경우를 모두 처리해야 한다
 /// </summary>
-public union Result(Succeeded, Failed);
+public readonly union Result(Succeeded, Failed);
 
 public sealed record Succeeded;
 

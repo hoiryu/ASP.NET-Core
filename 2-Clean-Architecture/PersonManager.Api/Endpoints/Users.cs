@@ -4,6 +4,7 @@ using PersonManager.Application.Common.Dtos;
 using PersonManager.Application.Users.Commands.DeleteUsers;
 using PersonManager.Application.Users.Commands.RegisterUser;
 using PersonManager.Application.Users.Commands.UpdateUsers;
+using PersonManager.Application.Users.Queries.GetCurrentUser;
 using PersonManager.Application.Users.Queries.GetUsers;
 using PersonManager.Application.Users.Queries.GetUsers.Dtos;
 using PersonManager.Infrastructure.Identity;
@@ -24,6 +25,7 @@ public class Users : IEndpointGroup
 		groupBuilder.MapPost(RegisterUser, "register").AllowAnonymous().WithOrder(-1);
 
 		groupBuilder.MapGet(GetUsers).RequireAuthorization();
+		groupBuilder.MapGet(GetCurrentUser, "me").RequireAuthorization();
 		groupBuilder.MapPatch(UpdateUsers).RequireAuthorization();
 		groupBuilder.MapDelete(DeleteUsers).RequireAuthorization();
 	}
@@ -31,10 +33,16 @@ public class Users : IEndpointGroup
 	public static async Task<UserResponseDto> RegisterUser(ISender sender, RegisterUserCommand command) =>
 		await sender.Send(command);
 
-	public static async Task<PagedResult<UserResponseDto>> GetUsers(
+	public static async Task<PagedResponseDto<UserResponseDto>> GetUsers(
 		ISender sender,
 		[AsParameters] ListQueryParameters query
-	) => await sender.Send(new GetUsersQuery(query.ToListQuery()));
+	) => await sender.Send(new GetUsersQuery(query.ToListRequestDto()));
+
+	/// <summary>
+	/// 로그인한 사용자 본인 정보 + 역할
+	/// </summary>
+	public static async Task<UserResponseDto> GetCurrentUser(ISender sender) =>
+		await sender.Send(new GetCurrentUserQuery());
 
 	/// <summary>
 	/// filter 에 맞는 사용자 일괄 수정 (orderBy·page·pageSize 는 무시)

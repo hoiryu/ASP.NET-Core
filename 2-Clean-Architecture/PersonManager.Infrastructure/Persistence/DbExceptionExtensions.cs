@@ -2,7 +2,7 @@ using EntityFramework.Exceptions.Common;
 using PersonManager.Application.Common.Exceptions;
 using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
 
-namespace PersonManager.Infrastructure.Data;
+namespace PersonManager.Infrastructure.Persistence;
 
 internal static class DbExceptionExtensions
 {

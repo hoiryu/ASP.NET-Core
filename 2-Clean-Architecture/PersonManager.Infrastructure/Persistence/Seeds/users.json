@@ -9,7 +9,8 @@
 		"Address": "서울특별시",
 		"ReceiveNewsLetters": false,
 		"PhoneNumber": "010-0000-0001",
-		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g==",
+		"Role": "Admin"
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000002",

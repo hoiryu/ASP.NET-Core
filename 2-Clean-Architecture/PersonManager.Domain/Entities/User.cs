@@ -1,6 +1,6 @@
+using PersonManager.Domain.Common.Enums;
+using PersonManager.Domain.Common.Exceptions;
 using PersonManager.Domain.Common;
-using PersonManager.Domain.Enums;
-using PersonManager.Domain.Exceptions;
 
 namespace PersonManager.Domain.Entities;
 

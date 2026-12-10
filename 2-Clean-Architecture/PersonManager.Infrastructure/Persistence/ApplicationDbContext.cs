@@ -3,23 +3,21 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common;
 using PersonManager.Domain.Entities;
-using PersonManager.Infrastructure.Data.Seeds;
+using PersonManager.Infrastructure.Persistence.Seeds;
 using PersonManager.Infrastructure.Identity;
 
-namespace PersonManager.Infrastructure.Data;
+namespace PersonManager.Infrastructure.Persistence;
 
 /// <summary>
-/// Identity 테이블을 포함한 DbContext (핸들러는 IApplicationDbContext 로 사용)
-/// 상속한 Users 는 Identity 계정(ApplicationUser)이라, Domain User 는 IApplicationDbContext.Users 로만 노출한다
+/// Identity 테이블을 포함한 DbContext (Application 은 Repository 와 IUnitOfWork 로만 사용)
+/// 상속한 Users 는 Identity 계정(ApplicationUser)이라, Domain User 는 Set&lt;User&gt;() 로 접근한다 (UserRepository)
 /// </summary>
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
 	: IdentityDbContext<ApplicationUser, ApplicationRole, Guid>(options),
-		IApplicationDbContext
+		IUnitOfWork
 {
-	DbSet<User> IApplicationDbContext.Users => Set<User>();
-
 	public DbSet<Country> Countries => Set<Country>();
 
 	/// <summary>
@@ -47,11 +45,14 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 		modelBuilder.Entity<IdentityUserLogin<Guid>>().ToTable("asp_net_user_logins");
 		modelBuilder.Entity<IdentityUserToken<Guid>>().ToTable("asp_net_user_tokens");
 
-		string countriesJsonPath = Path.Combine(AppContext.BaseDirectory, "Data", "Seeds", "countries.json");
+		string countriesJsonPath = Path.Combine(AppContext.BaseDirectory, "Persistence", "Seeds", "countries.json");
 		string countriesJsonData = File.ReadAllText(countriesJsonPath);
 
-		string usersJsonPath = Path.Combine(AppContext.BaseDirectory, "Data", "Seeds", "users.json");
+		string usersJsonPath = Path.Combine(AppContext.BaseDirectory, "Persistence", "Seeds", "users.json");
 		string usersJsonData = File.ReadAllText(usersJsonPath);
+
+		string rolesJsonPath = Path.Combine(AppContext.BaseDirectory, "Persistence", "Seeds", "roles.json");
+		string rolesJsonData = File.ReadAllText(rolesJsonPath);
 
 		// Gender 등 enum 을 문자열("Male")로 읽음
 		JsonSerializerOptions jsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
@@ -66,11 +67,29 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 			usersJsonData,
 			jsonOptions
 		) ?? [];
+		List<RoleSeedRow> roles = JsonSerializer.Deserialize<List<RoleSeedRow>>(rolesJsonData, jsonOptions) ?? [];
+		// 같은 JSON 의 계정 역할 (Role = roles.json 의 Name, 없으면 일반 사용자)
+		List<UserRoleSeedRow> userRoles = JsonSerializer.Deserialize<List<UserRoleSeedRow>>(usersJsonData, jsonOptions)
+			?? [];
+		Dictionary<string, Guid> roleIds = roles.ToDictionary(role => role.Name, role => role.Id);
 
 		// Seed to countries
 		modelBuilder.Entity<Country>().HasData(countries);
 		// Seed to users
 		modelBuilder.Entity<User>().HasData(users);
 		modelBuilder.Entity<ApplicationUser>().HasData(accounts.Select(account => account.ToSeed()));
+		// Seed to roles
+		modelBuilder.Entity<ApplicationRole>().HasData(roles.Select(role => role.ToSeed()));
+		modelBuilder
+			.Entity<IdentityUserRole<Guid>>()
+			.HasData(
+				userRoles
+					.Where(userRole => userRole.Role is not null)
+					.Select(userRole => new IdentityUserRole<Guid>
+					{
+						UserId = userRole.Id,
+						RoleId = roleIds[userRole.Role!],
+					})
+			);
 	}
 }

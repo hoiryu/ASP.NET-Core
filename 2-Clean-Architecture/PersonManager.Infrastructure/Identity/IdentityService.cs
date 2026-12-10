@@ -1,9 +1,8 @@
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using PersonManager.Application.Common.Dtos;
+using PersonManager.Application.Common;
 using PersonManager.Application.Common.Exceptions;
-using PersonManager.Application.Common.Interfaces;
 
 namespace PersonManager.Infrastructure.Identity;
 

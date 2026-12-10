@@ -15,7 +15,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="Data\Seeds\*.json" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="Persistence\Seeds\*.json" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
