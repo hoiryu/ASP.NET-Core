@@ -164,12 +164,14 @@ POST /api/users/register   body: RegisterUserCommand (한 건)              → 
 POST /api/users/login      {"email": "test1@mail.com", "password": "1q2w3e4r"}  → {tokenType, accessToken, expiresIn, refreshToken}
 POST /api/users/refresh    {"refreshToken": "..."}                        → 새 토큰 (만료·비밀번호/email 변경 시 401)
 GET  /api/users/manage/info                                               → {email, isEmailConfirmed}
+GET  /api/users/me                                                        → UserResponseDto (본인, roles 포함)
 ```
 
 - login·refresh·manage/* 는 ASP.NET Core `MapIdentityApi` 기본 엔드포인트, register 만 직접 구현 (User 와 계정을 함께 생성)
 - 가입: `email`(계정명, 중복 → 409)·`password`(8자 이상, 영문 소문자·숫자 포함)·`name` 필수, `phoneNumber` 선택. `country.id` 가 없는 값이면 400
 - 5번 연속 실패하면 계정이 잠긴다. email 변경은 `PATCH /api/users` 로만 한다 (manage/info 의 email 변경은 메일 발송기가 없어 완료되지 않음)
 - seed 계정: `test1@mail.com` ~ `test100@mail.com`, 비밀번호 `1q2w3e4r`
+- 역할: `Admin` 하나 (`Domain/Common/Roles`). 일반 사용자는 역할 없음. seed 는 `users.json` 의 `Role` (`test1` 만 `Admin`). 관리자 전용 요청은 `[Authorize(Roles = Roles.Admin)]` (없으면 403)
 
 ## 오류 응답 (ProblemDetails)
 
