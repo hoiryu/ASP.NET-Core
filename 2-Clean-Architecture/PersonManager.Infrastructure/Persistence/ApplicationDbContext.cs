@@ -71,7 +71,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 		// 같은 JSON 의 계정 역할 (Role = roles.json 의 Name, 없으면 일반 사용자)
 		List<UserRoleSeedRow> userRoles = JsonSerializer.Deserialize<List<UserRoleSeedRow>>(usersJsonData, jsonOptions)
 			?? [];
-		Dictionary<string, Guid> roleIds = roles.ToDictionary(role => role.Name, role => role.Id);
+		Dictionary<string, Guid> roleIds = roles.ToDictionary(role => role.Name, role => role.Id, StringComparer.OrdinalIgnoreCase);
 
 		// Seed to countries
 		modelBuilder.Entity<Country>().HasData(countries);
