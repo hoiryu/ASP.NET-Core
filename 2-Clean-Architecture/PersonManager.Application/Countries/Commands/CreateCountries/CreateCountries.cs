@@ -20,7 +20,11 @@ public class CreateCountriesCommandHandler(ICountryRepository _countries, IUnitO
 	)
 	{
 		// 이름 중복(요청 안, DB 에 이미 있는 값)은 유니크 인덱스가 막아 전체 롤백 (ConflictException → 409)
-		List<Country> countries = [.. request.Countries!.Select(item => Country.Create(item!.Name))];
+		List<Country> countries =
+		[
+			with(capacity: request.Countries!.Count),
+			.. request.Countries.Select(item => Country.Create(item!.Name)),
+		];
 
 		_countries.AddRange(countries);
 		await _unitOfWork.SaveChangesAsync(cancellationToken);
