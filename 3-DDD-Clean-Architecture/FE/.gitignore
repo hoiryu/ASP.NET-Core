@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+*.log
+
+# 환경변수
+.env
+.env.*
+!.env.example
+
+# TanStack Router 의 임시 파일 (src/routeTree.gen.ts 는 커밋한다)
+.tanstack
+
+.claude/settings.local.json
