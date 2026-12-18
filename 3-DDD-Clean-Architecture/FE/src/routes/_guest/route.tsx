@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import session from '@/features/auth/session';
-import useOutboxStore from '@/features/conversations/stores/outboxStore';
+import { resetUserData } from '@/routes/_guest/-resetUserData';
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { z } from 'zod';
@@ -18,10 +18,7 @@ const Component = () => {
 	const { queryClient } = Route.useRouteContext();
 
 	// 로그아웃하면 이 화면으로 온다. 다음 사용자에게 이전 사용자의 데이터가 보이지 않게 비운다
-	useEffect(() => {
-		queryClient.clear();
-		useOutboxStore.getState().clear();
-	}, [queryClient]);
+	useEffect(() => resetUserData(queryClient), [queryClient]);
 
 	return (
 		<main className='bg-muted/40 flex min-h-dvh items-center justify-center p-4'>

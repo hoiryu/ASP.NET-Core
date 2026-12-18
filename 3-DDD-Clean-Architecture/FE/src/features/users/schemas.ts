@@ -20,14 +20,3 @@ export const userSchema = z.object({
 });
 
 export type TUserForm = z.infer<typeof userSchema>;
-
-/** 관리자 사용자 목록의 URL search. 잘못된 값은 기본값으로 바꾼다 */
-export const userListSearchSchema = z.object({
-	page: z.int().min(1).default(1).catch(1),
-	keyword: z.string().optional().catch(undefined),
-	gender: z.enum(GENDERS).optional().catch(undefined),
-	sortBy: z.enum(['name', 'email', 'gender', 'dateOfBirth']).optional().catch(undefined),
-	desc: z.boolean().optional().catch(undefined),
-});
-
-export type TUserListSearch = z.infer<typeof userListSearchSchema>;

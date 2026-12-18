@@ -12,5 +12,3 @@ export const GENDERS = ['Male', 'Female', 'Other'] as const satisfies readonly T
 
 export const USER_NAME_MAX_LENGTH = 40;
 export const USER_ADDRESS_MAX_LENGTH = 200;
-
-export const USER_LIST_PAGE_SIZE = 20;

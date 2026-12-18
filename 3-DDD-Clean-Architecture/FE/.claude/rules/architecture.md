@@ -49,5 +49,5 @@ Repository·Service 클래스는 만들지 않는다. 업무 규칙은 BE 에 �
 ## 라우트
 
 - 로그인 여부는 `_authenticated/route.tsx`, 관리자 여부는 `admin/route.tsx` 가 확인한다. 화면 이동만 막을 뿐이고 데이터는 BE 가 지킨다.
-- 목록의 검색·정렬·페이지는 URL search 에 두고 zod 로 검증한다.
+- 목록의 검색·정렬·페이지는 URL search 에 둔다. zod 스키마와 요청 변환은 라우트 옆의 `-xxxSearch.ts` 에 둔다.
 - `routeTree.gen.ts` 는 자동 생성된다. 직접 고치지 않고 커밋은 한다.

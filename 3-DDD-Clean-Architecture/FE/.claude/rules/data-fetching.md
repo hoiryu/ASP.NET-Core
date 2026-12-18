@@ -26,4 +26,4 @@
 - 메시지에 `useInfiniteQuery` 를 쓰지 않는다. 페이지를 조회하는 동안 온 실시간 메시지가 응답에 덮여 사라진다.
 - 보내는 중이거나 실패한 메시지는 `outboxStore` 에 둔다. 다시 보낼 때 같은 `clientMessageId` 를 써야 중복 저장되지 않는다.
 - 대화방 단건 조회 API 가 없어 `useConversation` 이 목록에서 찾는다.
-- 로그아웃하면 `_guest` 가 캐시와 outbox 를 비운다. 사용자별 상태를 새로 만들면 여기서 함께 비운다.
+- 로그아웃하면 `_guest` 가 `resetUserData` 로 캐시와 outbox 를 비운다. 사용자별 상태를 새로 만들면 이 함수에 더한다.

@@ -1,29 +1,21 @@
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from '@/components/ui/select';
 import { useMe, userListOptions } from '@/features/users/api/userQueries';
 import UserDeleteDialog from '@/features/users/components/UserDeleteDialog';
 import UserEditDialog from '@/features/users/components/UserEditDialog';
+import UserListFilter from '@/features/users/components/UserListFilter';
 import UserTable from '@/features/users/components/UserTable';
-import { GENDER_LABELS, GENDERS, USER_LIST_PAGE_SIZE } from '@/features/users/consts';
-import { userListSearchSchema, type TUserListSearch } from '@/features/users/schemas';
 import type { IUser } from '@/features/users/types';
-import { toUserListRequest } from '@/features/users/utils';
-import useDebouncedValue from '@/hooks/useDebouncedValue';
+import {
+	toUserListRequest,
+	USER_LIST_PAGE_SIZE,
+	userListSearchSchema,
+	type TUserListSearch,
+} from '@/routes/_authenticated/admin/-userListSearch';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import type { PaginationState, SortingState, Updater } from '@tanstack/react-table';
 import { noop } from 'es-toolkit';
-import { SearchIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
-const ALL_GENDERS = 'all';
-const GENDER_ITEMS = { [ALL_GENDERS]: '전체 성별', ...GENDER_LABELS };
 const EMPTY_USERS: IUser[] = [];
 
 const resolve = <T,>(updater: Updater<T>, current: T) =>
@@ -42,14 +34,15 @@ const Component = () => {
 	const updateSearch = (patch: Partial<TUserListSearch>) =>
 		void navigate({ search: prev => ({ ...prev, page: 1, ...patch }), replace: true });
 
-	const [keywordInput, setKeywordInput] = useState(search.keyword ?? '');
-	const keyword = useDebouncedValue(keywordInput.trim()) || undefined;
-	useEffect(() => {
-		void navigate({
-			search: prev => (prev.keyword === keyword ? prev : { ...prev, page: 1, keyword }),
-			replace: true,
-		});
-	}, [keyword, navigate]);
+	// 새로 열거나 뒤로 왔을 때 같은 검색어로 불려도 페이지를 유지한다
+	const onKeywordChange = useCallback(
+		(keyword?: string) =>
+			void navigate({
+				search: prev => (prev.keyword === keyword ? prev : { ...prev, page: 1, keyword }),
+				replace: true,
+			}),
+		[navigate],
+	);
 
 	const pagination: PaginationState = {
 		pageIndex: search.page - 1,
@@ -63,37 +56,12 @@ const Component = () => {
 		<div className='flex h-full flex-col gap-4 p-4 md:p-6'>
 			<h1 className='text-xl font-semibold'>사용자 관리</h1>
 
-			<div className='flex gap-2'>
-				<InputGroup className='max-w-xs'>
-					<InputGroupAddon>
-						<SearchIcon />
-					</InputGroupAddon>
-					<InputGroupInput
-						aria-label='이름 또는 이메일로 찾기'
-						placeholder='이름 또는 이메일'
-						value={keywordInput}
-						onChange={e => setKeywordInput(e.target.value)}
-					/>
-				</InputGroup>
-				<Select
-					items={GENDER_ITEMS}
-					value={search.gender ?? ALL_GENDERS}
-					onValueChange={value =>
-						updateSearch({ gender: GENDERS.find(gender => gender === value) })
-					}
-				>
-					<SelectTrigger aria-label='성별'>
-						<SelectValue />
-					</SelectTrigger>
-					<SelectContent>
-						{Object.entries(GENDER_ITEMS).map(([value, label]) => (
-							<SelectItem key={value} value={value}>
-								{label}
-							</SelectItem>
-						))}
-					</SelectContent>
-				</Select>
-			</div>
+			<UserListFilter
+				defaultKeyword={search.keyword}
+				gender={search.gender}
+				onKeywordChange={onKeywordChange}
+				onGenderChange={gender => updateSearch({ gender })}
+			/>
 
 			<UserTable
 				myId={me.id}
