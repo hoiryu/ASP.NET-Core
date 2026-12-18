@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="../Backend.Application/Backend.Application.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Identity(SignInManager·Bearer 토큰 인증) -->
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Persistence\Seeds\*.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EFCore.NamingConventions" />
+		<PackageReference Include="EntityFrameworkCore.Exceptions.SqlServer" />
+		<PackageReference Include="Gridify.EntityFramework" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+	</ItemGroup>
+</Project>

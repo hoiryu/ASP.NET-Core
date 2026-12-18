@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<!-- 도메인 이벤트의 INotification 만 사용 -->
+		<PackageReference Include="Mediator.Abstractions" />
+	</ItemGroup>
+</Project>

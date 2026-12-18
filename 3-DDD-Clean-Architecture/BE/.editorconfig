@@ -1,0 +1,26 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = tab
+indent_size = 4
+dotnet_diagnostic.IDE0005.severity = warning
+dotnet_style_namespace_match_folder = true:warning
+csharp_style_namespace_declarations = file_scoped:warning
+
+# DI 확장 메서드는 .NET 관례대로 Microsoft.Extensions.DependencyInjection 네임스페이스에 둔다
+[**/DependencyInjection.cs]
+dotnet_style_namespace_match_folder = false
+
+[*.json]
+indent_style = tab
+indent_size = 4
+
+[*.{yaml,yml}]
+indent_style = space
+indent_size = 2

@@ -1,0 +1,4 @@
+obj/
+bin/
+*.g.cs
+**/Migrations/
