@@ -2,9 +2,10 @@
 
 `컴포넌트 → useQuery → queryFn → xxxApi → httpClient(ky) → BE`
 
-## 요청 (`lib/httpClient.ts`)
+## 요청 (`lib/network/httpClient.ts`)
 
 - 요청은 `httpClient` 로만 보낸다. 토큰 첨부, 만료 전 갱신, 401 이면 갱신 후 한 번 재시도, `ApiError` 변환을 맡는다.
+- 요청·응답 공통 처리는 `lib/network/interceptors/` 에 한 파일에 하나씩 두고 `httpClient` 생성자에서 연결한다.
 - 로그인·가입·토큰 갱신만 `httpClient.anonymous` 를 쓴다.
 - 자동 재시도는 TanStack Query 에만 둔다. ky 에도 켜면 요청이 몇 배로 늘어난다.
 

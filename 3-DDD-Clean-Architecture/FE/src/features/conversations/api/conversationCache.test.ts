@@ -15,7 +15,7 @@ import {
 	ROOM,
 } from '@/features/conversations/testFactory';
 import type { IMessage } from '@/features/conversations/types';
-import { httpClient } from '@/lib/httpClient';
+import { httpClient } from '@/lib/network/httpClient';
 import queryClient from '@/lib/queryClient';
 import server from '@/test/server';
 import { delay, http, HttpResponse } from 'msw';

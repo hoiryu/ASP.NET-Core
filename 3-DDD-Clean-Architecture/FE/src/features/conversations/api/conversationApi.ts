@@ -8,8 +8,8 @@ import type {
 	ISendMessageRequest,
 	TChatHubEvents,
 } from '@/features/conversations/types';
-import { httpClient } from '@/lib/httpClient';
-import { signalRClient, type IHubLifecycle } from '@/lib/signalRClient';
+import { httpClient } from '@/lib/network/httpClient';
+import { signalRClient, type IHubLifecycle } from '@/lib/network/signalRClient';
 import type { IListRequest, IPagedResponse } from '@/types/api';
 
 export const getConversationList = (

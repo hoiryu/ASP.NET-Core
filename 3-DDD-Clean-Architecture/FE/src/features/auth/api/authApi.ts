@@ -1,5 +1,5 @@
 import type { ILoginRequest, IRegisterRequest, ITokenResponse } from '@/features/auth/types';
-import { httpClient } from '@/lib/httpClient';
+import { httpClient } from '@/lib/network/httpClient';
 
 export const postLogin = (data: ILoginRequest) =>
 	httpClient.anonymous.post('users/login', { json: data }).json<ITokenResponse>();

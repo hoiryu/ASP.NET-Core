@@ -1,7 +1,7 @@
 import session from '@/features/auth/session';
 import useTokenStore from '@/features/auth/stores/tokenStore';
 import ApiError from '@/lib/apiError';
-import { HttpClient } from '@/lib/httpClient';
+import { HttpClient } from '@/lib/network/httpClient';
 import server from '@/test/server';
 import { delay, http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';

@@ -4,7 +4,7 @@ import type {
 	TUpdateMeRequest,
 	TUpdateUserRequest,
 } from '@/features/users/types';
-import { httpClient } from '@/lib/httpClient';
+import { httpClient } from '@/lib/network/httpClient';
 import type { IListRequest, IPagedResponse } from '@/types/api';
 
 export const getMe = (signal?: AbortSignal) => httpClient.get<IUser>('users/me', { signal });

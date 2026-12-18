@@ -1,5 +1,5 @@
 import { ENV_API_BASE_URL } from '@/config/env';
-import type { ISessionAuth } from '@/lib/httpClient';
+import type { ISessionAuth } from '@/lib/network/sessionAuth';
 import { HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
 
 export interface IHubLifecycle {

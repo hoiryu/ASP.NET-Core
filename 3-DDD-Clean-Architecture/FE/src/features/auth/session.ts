@@ -3,7 +3,7 @@ import useTokenStore from '@/features/auth/stores/tokenStore';
 import type { IAuthTokens, ITokenResponse } from '@/features/auth/types';
 import { shouldRefreshToken } from '@/features/auth/utils';
 import ApiError from '@/lib/apiError';
-import type { ISessionAuth } from '@/lib/httpClient';
+import type { ISessionAuth } from '@/lib/network/sessionAuth';
 import { toast } from 'sonner';
 
 let refreshing: Promise<string | null> | null = null;

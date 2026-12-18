@@ -35,7 +35,7 @@ feature 안의 폴더는 필요한 것만 만든다.
 | Api | `routes` |
 | Application 유스케이스 | `features/*/api` 의 Queries·Mutations |
 | Repository | `features/*/api/xxxApi.ts` |
-| Infrastructure | `lib` (ky, SignalR) |
+| Infrastructure | `lib/network` (ky, SignalR) |
 
 Repository·Service 클래스는 만들지 않는다. 업무 규칙은 BE 에 있어 전달만 하는 코드가 되고, 캐시는 TanStack Query 가 맡는다.
 
