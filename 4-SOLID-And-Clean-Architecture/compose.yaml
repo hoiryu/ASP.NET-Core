@@ -1,0 +1,23 @@
+name: leave-management
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    platform: linux/amd64
+    container_name: leave_management_mssql
+    restart: unless-stopped
+    ports:
+      # 3-DDD-Clean-Architecture 의 컨테이너(1434)와 동시에 띄울 수 있도록 1435
+      - "1435:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "1Q2w3e4r!"
+    volumes:
+      # DB 파일(.mdf/.ldf)을 ./database 에 저장 (.gitignore 대상). 초기화: docker compose down 후 database 폴더 삭제
+      - ./database:/var/opt/mssql/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
