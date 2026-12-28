@@ -1,32 +1,19 @@
-using Backend.Application.Contracts.Persistence.Common;
-using Backend.Domain;
+using Backend.Domain.LeaveTypes;
+using Backend.Domain.LeaveTypes.ValueObjects;
 
 namespace Backend.Application.Contracts.Persistence.Repositories;
 
-public class ILeaveTypeRepository : IGenericRepository<LeaveType>
+/// <summary>
+/// LeaveType 조회·추가·삭제 (Infrastructure 가 구현). 저장은 IUnitOfWork
+/// </summary>
+public interface ILeaveTypeRepository
 {
-	public Task<LeaveType> CreateAsync(LeaveType entity)
-	{
-		throw new NotImplementedException();
-	}
+	/// <summary>
+	/// 휴가 유형 한 건 (변경 추적). 없으면 null
+	/// </summary>
+	Task<LeaveType?> GetByIdAsync(LeaveTypeId id, CancellationToken cancellationToken);
 
-	public Task<LeaveType> DeleteAsync(LeaveType entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Add(LeaveType leaveType);
 
-	public Task<LeaveType> GetAsync(Guid id)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveType> GetByIdAsync(LeaveType entity)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveType> UpdateAsync(LeaveType entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Remove(LeaveType leaveType);
 }

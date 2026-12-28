@@ -1,32 +1,19 @@
-using Backend.Application.Contracts.Persistence.Common;
-using Backend.Domain;
+using Backend.Domain.LeaveRequests;
+using Backend.Domain.LeaveRequests.ValueObjects;
 
 namespace Backend.Application.Contracts.Persistence.Repositories;
 
-public class ILeaveRequestRepository : IGenericRepository<LeaveRequest>
+/// <summary>
+/// LeaveRequest 조회·추가·삭제 (Infrastructure 가 구현). 저장은 IUnitOfWork
+/// </summary>
+public interface ILeaveRequestRepository
 {
-	public Task<LeaveRequest> CreateAsync(LeaveRequest entity)
-	{
-		throw new NotImplementedException();
-	}
+	/// <summary>
+	/// 휴가 신청 한 건 (변경 추적). 없으면 null
+	/// </summary>
+	Task<LeaveRequest?> GetByIdAsync(LeaveRequestId id, CancellationToken cancellationToken);
 
-	public Task<LeaveRequest> DeleteAsync(LeaveRequest entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Add(LeaveRequest leaveRequest);
 
-	public Task<LeaveRequest> GetAsync(Guid id)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveRequest> GetByIdAsync(LeaveRequest entity)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveRequest> UpdateAsync(LeaveRequest entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Remove(LeaveRequest leaveRequest);
 }

@@ -1,32 +1,19 @@
-using Backend.Application.Contracts.Persistence.Common;
-using Backend.Domain;
+using Backend.Domain.LeaveAllocations;
+using Backend.Domain.LeaveAllocations.ValueObjects;
 
 namespace Backend.Application.Contracts.Persistence.Repositories;
 
-public class ILeaveAllocationRepository : IGenericRepository<LeaveAllocation>
+/// <summary>
+/// LeaveAllocation 조회·추가·삭제 (Infrastructure 가 구현). 저장은 IUnitOfWork
+/// </summary>
+public interface ILeaveAllocationRepository
 {
-	public Task<LeaveAllocation> CreateAsync(LeaveAllocation entity)
-	{
-		throw new NotImplementedException();
-	}
+	/// <summary>
+	/// 휴가 할당 한 건 (변경 추적). 없으면 null
+	/// </summary>
+	Task<LeaveAllocation?> GetByIdAsync(LeaveAllocationId id, CancellationToken cancellationToken);
 
-	public Task<LeaveAllocation> DeleteAsync(LeaveAllocation entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Add(LeaveAllocation leaveAllocation);
 
-	public Task<LeaveAllocation> GetAsync(Guid id)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveAllocation> GetByIdAsync(LeaveAllocation entity)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<LeaveAllocation> UpdateAsync(LeaveAllocation entity)
-	{
-		throw new NotImplementedException();
-	}
+	void Remove(LeaveAllocation leaveAllocation);
 }
