@@ -1,0 +1,59 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "EF: Add Migration",
+			"type": "shell",
+			"command": "dotnet ef migrations add ${input:migrationName} --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		},
+		{
+			"label": "EF: Update Database",
+			"type": "shell",
+			"command": "dotnet ef database update --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		},
+		{
+			"label": "EF: Update Database To Migration",
+			"type": "shell",
+			"command": "dotnet ef database update ${input:targetMigration} --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		},
+		{
+			"label": "EF: Remove Last Migration",
+			"type": "shell",
+			"command": "dotnet ef migrations remove --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		},
+		{
+			"label": "EF: List Migrations",
+			"type": "shell",
+			"command": "dotnet ef migrations list --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		},
+		{
+			"label": "EF: Check Pending Model Changes",
+			"type": "shell",
+			"command": "dotnet ef migrations has-pending-model-changes --project PersonManager.Entities --startup-project PersonManager.Api",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "migrationName",
+			"type": "promptString",
+			"description": "마이그레이션 이름 (PascalCase, 예: InitialCreate, AddPhoneToUsers, AddOrdersTable, ChangeUserNameLength, FixUserCountrySeed)"
+		},
+		{
+			"id": "targetMigration",
+			"type": "promptString",
+			"description": "되돌릴 대상 마이그레이션 이름 (전부 되돌리려면 0)"
+		}
+	]
+}

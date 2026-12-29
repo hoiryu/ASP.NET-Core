@@ -1,0 +1,20 @@
+{
+	"[csharp]": {
+		"editor.defaultFormatter": "csharpier.csharpier-vscode",
+		"editor.formatOnSave": true,
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": "explicit"
+		}
+	},
+	"dotnet.defaultSolution": "PersonManager.slnx",
+	// 디버그 콘솔의 first-chance 예외 알림(Exception thrown: ...) 숨김
+	"csharp.debug.logging.exceptions": false,
+	"files.associations": {
+		"appsettings*.json": "jsonc"
+	},
+	// 빌드 산출물을 Explorer·검색·Quick Open(Cmd+P)에서 숨김
+	"files.exclude": {
+		"**/bin": true,
+		"**/obj": true
+	}
+}
