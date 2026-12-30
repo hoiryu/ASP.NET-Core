@@ -28,7 +28,7 @@ DTO 는 동작 없이 계층 사이에 데이터를 나르는 record 이다 (API
 - 참조: 여러 Command 가 쓰므로 `Features/{기능}/Dtos/`
 - 조회 결과: 그것을 돌려주는 Repository 인터페이스 옆 `Contracts/Persistence/Repositories/Dtos/`
 - 기능에 속하지 않는 공통 타입: `Features/Common/Dtos/` (`PagedRequestDto`, `PagedResponseDto<T>`)
-- namespace 는 폴더 경로를 따른다 (예: `Backend.Application.Features.Users.Dtos`).
+- namespace 는 폴더 경로를 따른다 (예: `AppCore.Application.Features.Users.Dtos`).
 
 ```
 Contracts/

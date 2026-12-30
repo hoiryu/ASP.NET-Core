@@ -1,10 +1,10 @@
-name: leave-management
+name: app-core
 
 services:
   mssql:
     image: mcr.microsoft.com/mssql/server:2025-latest
     platform: linux/amd64
-    container_name: leave_management_mssql
+    container_name: app_core_mssql
     restart: unless-stopped
     ports:
       # 3-DDD-Clean-Architecture 의 컨테이너(1434)와 동시에 띄울 수 있도록 1435

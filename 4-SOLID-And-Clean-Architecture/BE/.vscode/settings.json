@@ -6,7 +6,7 @@
 			"source.organizeImports": "explicit"
 		}
 	},
-	"dotnet.defaultSolution": "Backend.slnx",
+	"dotnet.defaultSolution": "AppCore.slnx",
 	// 디버그 콘솔의 first-chance 예외 알림(Exception thrown: ...) 숨김
 	"csharp.debug.logging.exceptions": false,
 	// 디버그 콘솔의 DLL 로드 알림(Loaded '...dll') 숨김

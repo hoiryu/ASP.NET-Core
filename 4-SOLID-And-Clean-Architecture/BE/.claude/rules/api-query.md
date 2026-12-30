@@ -23,7 +23,7 @@ paths:
 
 ## 필드
 
-필드 이름은 대소문자를 구분하지 않는다. 허용 필드는 각 기능의 매핑 클래스(`src/Backend.Infrastructure/Gridify/*GridifyMapper.cs`)가 `AddMap` 으로 등록한 것이다 (users: `id`, `name`, `email`, `dateOfBirth`, `gender`, `address`, `receiveNewsLetters` / leave types: `id`, `name`, `defaultDays`).
+필드 이름은 대소문자를 구분하지 않는다. 허용 필드는 각 기능의 매핑 클래스(`src/AppCore.Infrastructure/Gridify/*GridifyMapper.cs`)가 `AddMap` 으로 등록한 것이다 (users: `id`, `name`, `email`, `dateOfBirth`, `gender`, `address`, `receiveNewsLetters`).
 
 등록되지 않은 필드나 잘못된 문법이면 400 (`errors.query`: `Field 'xxx' is not mapped` 등) 이다.
 
@@ -74,7 +74,7 @@ orderBy=name desc                   내림차순
 orderBy=gender, name desc     여러 개는 쉼표로, 앞쪽이 우선
 ```
 
-`orderBy` 를 생략하면 `id` 오름차순으로 정렬한다. ORDER BY 없는 페이징은 순서가 보장되지 않기 때문이다(`src/Backend.Infrastructure` 의 `GridifyPagedQueryService`).
+`orderBy` 를 생략하면 `id` 오름차순으로 정렬한다. ORDER BY 없는 페이징은 순서가 보장되지 않기 때문이다(`src/AppCore.Infrastructure` 의 `GridifyPagedQueryService`).
 
 ## 특수문자 이스케이프
 
@@ -118,7 +118,6 @@ DELETE /api/users?filter=<조건>
 
 - `filter` 가 비면 입력 검증이 400 으로 거부 (전체 행 수정·삭제 방지)
 - `email` 을 바꿀 때 대상이 여러 행이거나 이미 있는 값이면 유니크 인덱스 위반으로 UPDATE 전체가 실패하고 409 를 반환한다
-- 휴가 할당·신청이 있는 사용자는 삭제할 수 없다. 대상 중 한 명이라도 있으면 전체가 실패하고 409 를 반환한다
 - 대상 Entity 를 조회한 뒤 Entity 메서드로 변경(삭제는 `RemoveRange`)하고 `SaveChanges` 한 번으로 저장한다. 트랜잭션 하나라서 하나라도 실패하면 전체 롤백
 
 ```
@@ -160,4 +159,4 @@ GET  /api/users/me                                                        → Us
 | 401 | 토큰 없음·만료, 로그인 실패 | |
 | 403 | 역할·정책 없음 | |
 | 404 | 대상이 없음 | `detail` |
-| 409 | 유니크 중복(email), 이미 있는 계정, 휴가 기록이 있는 사용자 삭제 | `detail` |
+| 409 | 유니크 중복(email), 이미 있는 계정 | `detail` |

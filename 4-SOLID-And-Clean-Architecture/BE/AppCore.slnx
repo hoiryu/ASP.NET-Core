@@ -1,0 +1,11 @@
+<Solution>
+	<Folder Name="/src/">
+		<Project Path="src/AppCore.Domain/AppCore.Domain.csproj" />
+		<Project Path="src/AppCore.Application/AppCore.Application.csproj" />
+		<Project Path="src/AppCore.Infrastructure/AppCore.Infrastructure.csproj" />
+		<Project Path="src/AppCore.Api/AppCore.Api.csproj" />
+	</Folder>
+	<Folder Name="/tests/">
+		<Project Path="tests/AppCore.Domain.UnitTests/AppCore.Domain.UnitTests.csproj" />
+	</Folder>
+</Solution>

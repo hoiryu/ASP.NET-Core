@@ -2,7 +2,7 @@
 paths:
   - "src/**"
   - "tests/**"
-  - "Backend.slnx"
+  - "AppCore.slnx"
 ---
 
 # 아키텍처 (DDD + Clean Architecture, Jason Taylor 템플릿 방식)
@@ -36,15 +36,12 @@ Api ──► Application ──► Domain
 |---|---|---|
 | 사용자 | `User` | 가입한 사람. 로그인 정보는 계정이 따로 가진다 |
 | 계정 | `ApplicationUser` | 로그인용 email·비밀번호·역할. 도메인이 아니라 Infrastructure(Identity) 개념 |
-| 휴가 유형 | `LeaveType` | 연차·병가 같은 휴가 종류와 기본 일수 |
-| 휴가 할당 | `LeaveAllocation` | 직원에게 기간(`Period`)별로 주어진 휴가 일수 |
-| 휴가 신청 | `LeaveRequest` | 직원이 낸 휴가 신청. 승인·반려(`Approved`: true·false, 대기는 null)와 취소(`Cancelled`) 상태를 가진다 |
 
-Bounded Context 는 하나다 (사용자 + 휴가 관리). 같은 말이 다른 뜻으로 쓰이기 시작하면 나눈다.
+Bounded Context 는 하나다 (사용자). 같은 말이 다른 뜻으로 쓰이기 시작하면 나눈다.
 
 ## DDD 규칙
 
-- **Aggregate Root**: `AggregateRoot<TId>` 상속. setter 는 `private`, 생성은 정적 메서드, 변경은 메서드로만 하고 위반은 `DomainException`. 생성 메서드 이름은 `Create` 로 통일하고, 변경 메서드는 도메인 용어로 짓는다 (`Approve`, `Cancel`). 내부 Entity(`Entity<TId>`)는 Root 의 메서드로만 바꾼다.
+- **Aggregate Root**: `AggregateRoot<TId>` 상속. setter 는 `private`, 생성은 정적 메서드, 변경은 메서드로만 하고 위반은 `DomainException`. 생성 메서드 이름은 `Create` 로 통일하고, 변경 메서드는 도메인 용어로 짓는다 (`Rename`, `ChangeEmail`). 내부 Entity(`Entity<TId>`)는 Root 의 메서드로만 바꾼다.
 - **트랜잭션**: 하나에 Aggregate 하나만 바꾼다. 예외는 아래 "알려진 타협" 에 이유와 함께 적는다.
 - **Entity 동등성**: 타입과 ID 가 같으면 같다 (`Entity<TId>`). 내부 Entity 의 ID 는 그 Aggregate 안에서만 유일하다.
 - **ID**: Aggregate 마다 `readonly record struct {이름}Id(Guid Value)`. 생성 메서드에서 `Create()` 로 만든다 (DB 생성 안 함).
@@ -65,12 +62,12 @@ Bounded Context 는 하나다 (사용자 + 휴가 관리). 같은 말이 다른 
 ## 폴더 구조
 
 ```
-src/Backend.Domain/
+src/AppCore.Domain/
   Common/              Entity, AggregateRoot, IAggregateRoot, DomainEvent, Guard, DomainException
-  {기능}/              Aggregate, Enum (Users/, LeaveTypes/, LeaveAllocations/, LeaveRequests/)
+  {기능}/              Aggregate, Enum (Users/)
   {기능}/ValueObjects/ 강타입 ID, Value Object
   {기능}/DomainEvents/ 도메인 이벤트
-src/Backend.Application/
+src/AppCore.Application/
   Behaviours/          Mediator 파이프라인, AuthorizeAttribute, NotBlankAttribute
   Exceptions/          ValidationException, ConflictException, ForbiddenAccessException, NotFoundException
   Contracts/Identity/  포트 (IIdentityService, IUser), Result, IUser.RequiredId
@@ -81,17 +78,17 @@ src/Backend.Application/
   Features/{기능}/Dtos/                         여러 유스케이스가 함께 쓰는 DTO
   Features/{기능}/DomainEventHandlers/          도메인 이벤트 핸들러
   Features/{기능}/{기능}Mappings.cs   매핑 (아래 "매핑")
-src/Backend.Infrastructure/
+src/AppCore.Infrastructure/
   Persistence/  Persistence/{Configurations,Converters,Interceptors,Migrations,Repositories,Seeds}/
   Gridify/  Identity/
-src/Backend.Api/
+src/AppCore.Api/
   Endpoints/           {기능}.cs (IEndpointGroup, 경로 /api/{기능 소문자})
   Common/              엔드포인트 등록, 예외 처리, 쿼리 바인딩(PagedQueryParameters), CurrentUser
-tests/Backend.Domain.UnitTests/   Aggregate·Value Object 규칙 (DB 없음)
+tests/AppCore.Domain.UnitTests/   Aggregate·Value Object 규칙 (DB 없음)
 ```
 
 - namespace = `{프로젝트명}.{폴더 경로}`
-- 폴더 이름이 Entity 이름과 같으면 namespace 와 타입 이름이 충돌하므로 기능 폴더는 복수형으로 짓는다 (`Features/LeaveTypes`, `Features/Users`).
+- 폴더 이름이 Entity 이름과 같으면 namespace 와 타입 이름이 충돌하므로 기능 폴더는 복수형으로 짓는다 (`Features/Users`).
 
 ## 매핑
 
@@ -105,19 +102,19 @@ tests/Backend.Domain.UnitTests/   Aggregate·Value Object 규칙 (DB 없음)
 3. Infrastructure: `Converters/` 에 ID·Value Object converter (`ApplicationDbContext.ConfigureConventions` 에 등록), `Configurations/`, `Repositories/` (DI 등록), 목록 조회가 있으면 `Gridify/*GridifyMapper` 등록
 4. Api: `Endpoints/{기능}.cs` (자동 등록)
 5. 마이그레이션: VS Code 작업 "EF: Add Migration", 또는
-   `dotnet ef migrations add <이름> --project src/Backend.Infrastructure --startup-project src/Backend.Api --output-dir Persistence/Migrations`
+   `dotnet ef migrations add <이름> --project src/AppCore.Infrastructure --startup-project src/AppCore.Api --output-dir Persistence/Migrations`
 
 ## 로컬 실행
 
 1. `dotnet tool restore`
-2. `src/Backend.Api/appsettings.Development.example.json` 을 `appsettings.Development.json` 으로 복사
+2. `src/AppCore.Api/appsettings.Development.example.json` 을 `appsettings.Development.json` 으로 복사
 3. `docker compose up -d --wait` (SQL Server, 포트 1435)
-4. `dotnet ef database update --project src/Backend.Infrastructure --startup-project src/Backend.Api` (VS Code 작업 "EF: Update Database")
-5. `dotnet run --project src/Backend.Api` → http://localhost:4000/swagger
+4. `dotnet ef database update --project src/AppCore.Infrastructure --startup-project src/AppCore.Api` (VS Code 작업 "EF: Update Database")
+5. `dotnet run --project src/AppCore.Api` → http://localhost:4000/swagger
 
 - `dotnet ef` 는 `Program.cs` 를 실행해 DbContext 를 만들고, 이때 Serilog DB sink 가 DB 에 연결한다. 그래서 `migrations add` 도 DB 를 켠 뒤 실행한다 (꺼져 있으면 `Unable to create a 'DbContext'` 오류).
 - DB 초기화: `docker compose down` → `rm -rf database` → `docker compose up -d --wait` → `EF: Update Database` (DB 파일은 `./database` 에 bind mount)
-- 테스트는 `dotnet test --solution Backend.slnx` (Microsoft.Testing.Platform).
+- 테스트는 `dotnet test --solution AppCore.slnx` (Microsoft.Testing.Platform).
 
 ## 알려진 타협
 
@@ -136,4 +133,4 @@ DDD 정석과 다르게 한 것:
 - User bulk 수정·삭제는 대상을 건수 제한 없이 메모리로 읽고, 동시 수정은 막지 않는다.
 - 로그인 계정은 `ApplicationUser`(`asp_net_users`)로 분리하고 `user_id` 로 `users` 를 참조한다 (두 Id 값은 같음). `ApplicationDbContext.Users` 는 Identity 계정이라 Domain User 는 `UserRepository` 가 `Set<User>()` 로 다룬다.
 - 가입만 `RegisterUserCommand` 로 직접 구현하고 나머지는 `MapIdentityApi`. email 변경은 관리자의 `PATCH /api/users` 로만 한다 (메일 발송기가 NoOp).
-- Serilog 는 파일과 DB(`LeaveManagementLogs`)에 쓴다. DB sink 는 시작할 때 DB 에 연결하므로 DB 가 꺼져 있으면 앱이 시작되지 않는다.
+- Serilog 는 파일과 DB(`AppCoreLogs`)에 쓴다. DB sink 는 시작할 때 DB 에 연결하므로 DB 가 꺼져 있으면 앱이 시작되지 않는다.
