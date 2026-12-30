@@ -1,0 +1,32 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"singleQuote": true,
+	"trailingComma": "all",
+	"semi": true,
+	"useTabs": true,
+	"jsxSingleQuote": true,
+	"tabWidth": 4,
+	"printWidth": 100,
+	"endOfLine": "lf",
+	"bracketSpacing": true,
+	"arrowParens": "avoid",
+	"sortPackageJson": false,
+	"sortImports": {
+		"groups": [["import"]],
+		"newlinesBetween": false,
+		"partitionByNewline": true
+	},
+	"sortTailwindcss": {
+		"functions": ["cn"]
+	},
+	"overrides": [
+		{
+			"files": ["*.json", ".*"],
+			"options": {
+				"singleQuote": false,
+				"semi": false
+			}
+		}
+	],
+	"ignorePatterns": ["*.md", "src/routeTree.gen.ts", "pnpm-lock.yaml"]
+}
